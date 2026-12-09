@@ -8,7 +8,7 @@
 | Output | `prob_amp` (float 0–1) and `prediction` (0/1) at a stored threshold |
 | Final estimator | L2 logistic regression (`C=1.0`), Platt-scaled, inside a `median imputer → StandardScaler → classifier` pipeline |
 | Input | 9 numeric descriptors (feature block A); see `docs/data_contract.md` |
-| Decision threshold | **0.197**, chosen by maximising MCC on out-of-fold CV predictions, stored in the bundle |
+| Decision threshold | **0.255**, chosen by maximising MCC on the calibrated out-of-fold CV predictions, stored in the bundle |
 | Training data | 280 peptides, 140 AMP / 140 non-AMP, one source, supplied by the project owner (Dec 2026) |
 | Trained with | ampid 0.1.0, scikit-learn 1.6.1, seed 42 |
 | Artefact | `models/model.joblib` (pipeline + threshold + column list + versions) |
@@ -27,9 +27,9 @@ clusters (see §5 for why this protocol and not random folds):
 |---|---|---|
 | AUC | 0.755 | [0.697, 0.808] |
 | AUPRC | 0.709 | [0.648, 0.772] |
-| MCC @ 0.197 | 0.514 | [0.430, 0.595] |
-| sensitivity @ 0.197 | 0.943 | — |
-| specificity @ 0.197 | 0.521 | — |
+| MCC @ 0.255 | 0.514 | [0.430, 0.595] |
+| sensitivity @ 0.255 | 0.957 | — |
+| specificity @ 0.255 | 0.500 | — |
 | Brier (after Platt) | 0.201 | — |
 
 Under ordinary random folds (`RepeatedStratifiedKFold(5×5)`) the same pipeline
@@ -67,7 +67,7 @@ rule. It needs two numbers instead of nine and performs the same.
 - **Any clinical, therapeutic or safety decision.** The model says nothing about
   toxicity, haemolysis, stability, selectivity or dose.
 - **Deciding that a peptide is *not* antimicrobial.** At the stored threshold
-  specificity is 0.52; a negative call carries little information.
+  specificity is exactly 0.50 — a negative call is no better than a coin toss.
 - **Quoting `prob_amp` as a probability.** ECE 0.14 after calibration: treat it
   as a ranking score.
 - **Peptides whose descriptors came from a different tool or scale.** The model
@@ -133,7 +133,7 @@ need.
 
 - A false negative here discards a possible antimicrobial lead; a false positive
   wastes synthesis and assay effort. At the stored threshold the model is tuned
-  hard towards the second (sensitivity 0.94, specificity 0.52). If your cost
+  hard towards the second (sensitivity 0.96, specificity 0.50). If your cost
   structure is the other way round, raise the threshold to 0.5 — both operating
   points are tabulated in `reports/results.md` §4.
 - Antimicrobial peptide design touches antimicrobial resistance. This model

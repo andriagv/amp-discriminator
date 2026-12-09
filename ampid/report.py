@@ -112,8 +112,16 @@ def write_results_md(r: dict, path: Path) -> None:
 
     w("## 4. Decision threshold\n")
     t = r["threshold"]
-    w(f"Chosen on {t['selected_on']}, maximising {t['metric'].upper()}: "
+    w(f"Applies to: **{t.get('applies_to', 'the final model')}**. "
+      f"Chosen on {t['selected_on']}, maximising {t['metric'].upper()}: "
       f"**{t['value']:.3f}** (not 0.5).\n")
+    pc = t.get("before_calibration")
+    if pc and abs(pc["value"] - t["value"]) > 1e-9:
+        w(f"Before calibration the optimum sat at {pc['value']:.3f} "
+          f"(MCC {pc['metrics_at_threshold']['mcc']:.3f}). Calibration rescales the "
+          "probabilities, so the threshold is re-derived on the calibrated "
+          "out-of-fold predictions - the shipped cut has to be on the shipped "
+          "scale.\n")
     a05, at = t["metrics_at_0.5"], t["metrics_at_threshold"]
     w("| threshold | MCC | F1 | sensitivity | specificity | precision | TP | FP | TN | FN |")
     w("|---|---|---|---|---|---|---|---|---|---|")

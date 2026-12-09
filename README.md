@@ -156,19 +156,23 @@ would matter for a model that used `Aggregation` at all.
 
 ### Decision threshold
 
-Chosen on pooled out-of-fold predictions by maximising MCC: **0.197**, not 0.5.
+Chosen on pooled out-of-fold predictions by maximising MCC: **0.255**, not 0.5.
+The cut is derived on the *calibrated* out-of-fold predictions, because
+calibration rescales the probabilities and the shipped threshold has to be on
+the shipped scale (uncalibrated, the optimum sits at 0.197).
 
 | threshold | MCC | sensitivity | specificity | precision | TP | FP | TN | FN |
 |---|---|---|---|---|---|---|---|---|
-| 0.500 (default) | 0.407 | 0.721 | 0.686 | 0.697 | 101 | 44 | 96 | 39 |
-| 0.197 (chosen) | 0.512 | 0.943 | 0.521 | 0.663 | 132 | 67 | 73 | 8 |
+| 0.500 (default) | 0.401 | 0.729 | 0.671 | 0.689 | 102 | 46 | 94 | 38 |
+| 0.255 (chosen) | 0.514 | 0.957 | 0.500 | 0.657 | 134 | 70 | 70 | 6 |
 
 Treat that value as soft: resampling the 280 rows moves the MCC-optimal
-threshold anywhere in **[0.084, 0.269]**. The chosen point buys recall at a
-real cost in specificity — it calls 71% of everything AMP. For a screening
-funnel that may be the right trade; for anything downstream of a synthesis
-budget it is not, and 0.5 is the more sensible operating point. Both rows are
-given so the choice stays yours.
+threshold anywhere in **[0.157, 0.331]**. The chosen point buys recall at a
+real cost in specificity — it calls 73% of everything AMP and its specificity
+is 0.50, i.e. a negative call carries no information. For a screening funnel
+that may be the right trade; downstream of a synthesis budget it is not, and 0.5
+is the more sensible operating point. Both rows are given so the choice stays
+yours.
 
 ### Calibration
 
@@ -278,8 +282,9 @@ Read this section before using anything here.
    ECE 0.077). Use them to rank, not to quote a risk.
 7. **No external validation.** Everything is cross-validation on 280 rows from
    one source.
-8. **The chosen threshold is unstable** ([0.084, 0.269] under bootstrap) and
-   heavily favours recall. Consider 0.5 instead.
+8. **The chosen threshold is unstable** ([0.157, 0.331] under bootstrap) and
+   heavily favours recall — at it, specificity is exactly 0.50, so a negative
+   call says nothing. Consider 0.5 instead.
 
 ## What would actually improve this
 

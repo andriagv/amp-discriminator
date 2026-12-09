@@ -1,7 +1,7 @@
 {
   "meta": {
     "ampid_version": "0.1.0",
-    "generated_utc": "2026-12-09T21:14:31+00:00",
+    "generated_utc": "2026-12-09T21:24:31+00:00",
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
     "seed": 42,
@@ -623,7 +623,7 @@
         "precision_mean": 0.7917743568266961,
         "precision_std": 0.04659306711549396,
         "brier_mean": 0.13140053927478998,
-        "brier_std": 0.019300543551863822,
+        "brier_std": 0.019300543551863825,
         "n_splits": 25,
         "tp": 624,
         "fp": 167,
@@ -693,7 +693,7 @@
         "precision_mean": 0.7830600989490261,
         "precision_std": 0.042261724199252615,
         "brier_mean": 0.1315171028137213,
-        "brier_std": 0.016732295602744855,
+        "brier_std": 0.016732295602744852,
         "n_splits": 25,
         "tp": 644,
         "fp": 181,
@@ -718,7 +718,7 @@
         "precision_mean": 0.6259523809523809,
         "precision_std": 0.24315516261551176,
         "brier_mean": 0.2716210046596548,
-        "brier_std": 0.05186054997375016,
+        "brier_std": 0.05186054997375015,
         "n_splits": 5,
         "tp": 80,
         "fp": 56,
@@ -858,7 +858,7 @@
         "precision_mean": 0.6665004013301227,
         "precision_std": 0.22689793036736686,
         "brier_mean": 0.25663721380820465,
-        "brier_std": 0.06475431697262014,
+        "brier_std": 0.06475431697262013,
         "n_splits": 5,
         "tp": 86,
         "fp": 50,
@@ -967,50 +967,6 @@
       "threshold": 0.22935816591743788
     },
     "note": "outer-fold numbers are the honest estimate of the tuned model; if params_unstable is true, the tuning is not identifying a stable optimum at this sample size"
-  },
-  "threshold": {
-    "value": 0.19654736744898205,
-    "bootstrap_spread": {
-      "p05": 0.0842557560525376,
-      "p50": 0.19654736744898205,
-      "p95": 0.2688525257483991,
-      "note": "how far the MCC-optimal threshold moves when the sample is resampled. A wide spread means the exact value is not identified by 280 rows and should not be read as precise."
-    },
-    "metric": "mcc",
-    "score_at_threshold": 0.5119697591726871,
-    "selected_on": "pooled out-of-fold predictions of the grouped CV; never on any held-out test data",
-    "metrics_at_0.5": {
-      "mcc": 0.40740276323836205,
-      "auprc": 0.7145953750642717,
-      "auc": 0.7589795918367347,
-      "accuracy": 0.7035714285714286,
-      "f1": 0.7087719298245614,
-      "sensitivity": 0.7214285714285714,
-      "specificity": 0.6857142857142857,
-      "precision": 0.696551724137931,
-      "brier": 0.21013756150755186,
-      "tp": 101,
-      "fp": 44,
-      "tn": 96,
-      "fn": 39,
-      "threshold": 0.5
-    },
-    "metrics_at_threshold": {
-      "mcc": 0.5119697591726871,
-      "auprc": 0.7145953750642717,
-      "auc": 0.7589795918367347,
-      "accuracy": 0.7321428571428571,
-      "f1": 0.7787610619469026,
-      "sensitivity": 0.9428571428571428,
-      "specificity": 0.5214285714285715,
-      "precision": 0.6633165829145728,
-      "brier": 0.21013756150755186,
-      "tp": 132,
-      "fp": 67,
-      "tn": 73,
-      "fn": 8,
-      "threshold": 0.19654736744898205
-    }
   },
   "calibration": {
     "uncalibrated": {
@@ -1193,6 +1149,70 @@
       "apply_calibration": true,
       "method": "sigmoid",
       "rule": "apply CalibratedClassifierCV only if it improves the out-of-fold Brier score"
+    }
+  },
+  "threshold": {
+    "value": 0.25503005649596805,
+    "metric": "mcc",
+    "applies_to": "logreg_l2 + sigmoid calibration",
+    "selected_on": "pooled out-of-fold predictions of the grouped CV for the pipeline that is shipped (calibration included); never on any held-out test data",
+    "bootstrap_spread": {
+      "p05": 0.15695152171164534,
+      "p50": 0.26276515422154534,
+      "p95": 0.33111641181072105,
+      "note": "how far the MCC-optimal threshold moves when the sample is resampled. A wide spread means the exact value is not identified by 280 rows and should not be read as precise."
+    },
+    "metrics_at_0.5": {
+      "mcc": 0.40065466492249974,
+      "auprc": 0.7093143864617537,
+      "auc": 0.7550510204081633,
+      "accuracy": 0.7,
+      "f1": 0.7083333333333334,
+      "sensitivity": 0.7285714285714285,
+      "specificity": 0.6714285714285714,
+      "precision": 0.6891891891891891,
+      "brier": 0.20085838468883632,
+      "tp": 102,
+      "fp": 46,
+      "tn": 94,
+      "fn": 38,
+      "threshold": 0.5
+    },
+    "metrics_at_threshold": {
+      "mcc": 0.5139940529625885,
+      "auprc": 0.7093143864617537,
+      "auc": 0.7550510204081633,
+      "accuracy": 0.7285714285714285,
+      "f1": 0.7790697674418605,
+      "sensitivity": 0.9571428571428572,
+      "specificity": 0.5,
+      "precision": 0.6568627450980392,
+      "brier": 0.20085838468883632,
+      "tp": 134,
+      "fp": 70,
+      "tn": 70,
+      "fn": 6,
+      "threshold": 0.25503005649596805
+    },
+    "before_calibration": {
+      "value": 0.19654736744898205,
+      "score_at_threshold": 0.5119697591726871,
+      "metrics_at_threshold": {
+        "mcc": 0.5119697591726871,
+        "auprc": 0.7145953750642717,
+        "auc": 0.7589795918367347,
+        "accuracy": 0.7321428571428571,
+        "f1": 0.7787610619469026,
+        "sensitivity": 0.9428571428571428,
+        "specificity": 0.5214285714285715,
+        "precision": 0.6633165829145728,
+        "brier": 0.21013756150755186,
+        "tp": 132,
+        "fp": 67,
+        "tn": 73,
+        "fn": 8,
+        "threshold": 0.19654736744898205
+      }
     }
   },
   "imbalance_simulation": {
@@ -1603,7 +1623,7 @@
     "feature_set": "A (cheap only)",
     "ampid_version": "0.1.0",
     "sklearn_version": "1.6.1",
-    "trained_utc": "2026-12-09T21:14:31+00:00",
+    "trained_utc": "2026-12-09T21:24:31+00:00",
     "seed": 42,
     "label_encoding": {
       "1": "AMP",

@@ -253,29 +253,9 @@ def run(cfg: dict, quick: bool = False) -> dict:
     _log("threshold, calibration, imbalance, bootstrap")
     pooled = oof_store[best_name]
     thr, thr_score = best_threshold(pooled["y"], pooled["prob"], cfg["threshold"]["metric"])
-    rng_t = np.random.default_rng(seed)
-    yv_t, pv_t = pooled["y"].to_numpy(), pooled["prob"].to_numpy()
-    thr_boot = []
-    for _ in range(min(400, n_boot)):
-        i = rng_t.integers(0, len(yv_t), len(yv_t))
-        if len(np.unique(yv_t[i])) < 2:
-            continue
-        thr_boot.append(best_threshold(yv_t[i], pv_t[i], cfg["threshold"]["metric"])[0])
-    report["threshold"] = {
+    pre_cal_threshold = {
         "value": thr,
-        "bootstrap_spread": {
-            "p05": float(np.percentile(thr_boot, 5)),
-            "p50": float(np.percentile(thr_boot, 50)),
-            "p95": float(np.percentile(thr_boot, 95)),
-            "note": "how far the MCC-optimal threshold moves when the sample is "
-                    "resampled. A wide spread means the exact value is not "
-                    "identified by 280 rows and should not be read as precise.",
-        },
-        "metric": cfg["threshold"]["metric"],
         "score_at_threshold": thr_score,
-        "selected_on": "pooled out-of-fold predictions of the grouped CV; "
-                       "never on any held-out test data",
-        "metrics_at_0.5": binary_metrics(pooled["y"], pooled["prob"], 0.5),
         "metrics_at_threshold": binary_metrics(pooled["y"], pooled["prob"], thr),
     }
 
@@ -311,6 +291,40 @@ def run(cfg: dict, quick: bool = False) -> dict:
     final_thr = (
         cal_methods[best_cal]["oof_threshold"] if use_cal else thr
     )
+
+    # The threshold that ships must be the one for the pipeline that ships: a
+    # calibrated model maps the same peptide to a different probability, so the
+    # uncalibrated optimum would be the wrong cut on the wrong scale.
+    rng_t = np.random.default_rng(seed)
+    yv_t = final_pooled["y"].to_numpy()
+    pv_t = final_pooled["prob"].to_numpy()
+    thr_boot = []
+    for _ in range(min(400, n_boot)):
+        i = rng_t.integers(0, len(yv_t), len(yv_t))
+        if len(np.unique(yv_t[i])) < 2:
+            continue
+        thr_boot.append(best_threshold(yv_t[i], pv_t[i], cfg["threshold"]["metric"])[0])
+    report["threshold"] = {
+        "value": float(final_thr),
+        "metric": cfg["threshold"]["metric"],
+        "applies_to": f"{best_name}" + (f" + {best_cal} calibration" if use_cal else ""),
+        "selected_on": "pooled out-of-fold predictions of the grouped CV for the "
+                       "pipeline that is shipped (calibration included); never on "
+                       "any held-out test data",
+        "bootstrap_spread": {
+            "p05": float(np.percentile(thr_boot, 5)),
+            "p50": float(np.percentile(thr_boot, 50)),
+            "p95": float(np.percentile(thr_boot, 95)),
+            "note": "how far the MCC-optimal threshold moves when the sample is "
+                    "resampled. A wide spread means the exact value is not "
+                    "identified by 280 rows and should not be read as precise.",
+        },
+        "metrics_at_0.5": binary_metrics(final_pooled["y"], final_pooled["prob"], 0.5),
+        "metrics_at_threshold": binary_metrics(
+            final_pooled["y"], final_pooled["prob"], final_thr
+        ),
+        "before_calibration": pre_cal_threshold,
+    }
 
     report["imbalance_simulation"] = {
         "note": "training data is 1:1; AUPRC recomputed by subsampling to "
