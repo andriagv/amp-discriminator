@@ -1,0 +1,419 @@
+{
+  "n_rows": 280,
+  "n_pos": 140,
+  "n_neg": 140,
+  "n_features": 12,
+  "has_sequences": false,
+  "has_mic": false,
+  "total_nan": 0,
+  "exact_duplicate_rows": 0,
+  "duplicate_groups_with_conflicting_label": 0,
+  "features": [
+    {
+      "feature": "Hydrophobic Moment",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 278,
+      "min": 0.00446,
+      "max": 1.51088,
+      "pos_mean": 0.700817642857143,
+      "pos_std": 0.32866021987599336,
+      "neg_mean": 0.48581771428571424,
+      "neg_std": 0.3013476719058623,
+      "skew": 0.4008626457045798,
+      "n_zero": 0,
+      "modal_value": 0.64423,
+      "modal_count": 2,
+      "modal_share": 0.007142857142857143
+    },
+    {
+      "feature": "Hydrophobicity",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 268,
+      "min": -0.47615,
+      "max": 1.78,
+      "pos_mean": 0.25622607142857146,
+      "pos_std": 0.4081167055044347,
+      "neg_mean": 0.5034965,
+      "neg_std": 0.4828538984564258,
+      "skew": 0.37399620217300766,
+      "n_zero": 0,
+      "modal_value": -0.25538,
+      "modal_count": 3,
+      "modal_share": 0.010714285714285714
+    },
+    {
+      "feature": "Charge",
+      "block": "A",
+      "dtype": "int64",
+      "n_nan": 0,
+      "n_unique": 17,
+      "min": -4.0,
+      "max": 12.0,
+      "pos_mean": 4.85,
+      "pos_std": 2.1820886305021863,
+      "neg_mean": 2.3285714285714287,
+      "neg_std": 2.912248648228008,
+      "skew": 0.10203379858688001,
+      "n_zero": 17,
+      "modal_value": 2.0,
+      "modal_count": 41,
+      "modal_share": 0.14642857142857144
+    },
+    {
+      "feature": "Isoelectric Point",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 99,
+      "min": 2.79,
+      "max": 14.0,
+      "pos_mean": 13.147045571428572,
+      "pos_std": 1.2550867654533762,
+      "neg_mean": 9.857805928571429,
+      "neg_std": 3.6583703638816982,
+      "skew": -1.386582261316184,
+      "n_zero": 0,
+      "modal_value": 14.0,
+      "modal_count": 124,
+      "modal_share": 0.44285714285714284
+    },
+    {
+      "feature": "Depth",
+      "block": "C",
+      "dtype": "int64",
+      "n_nan": 0,
+      "n_unique": 24,
+      "min": 5.0,
+      "max": 30.0,
+      "pos_mean": 14.442857142857143,
+      "pos_std": 3.305263795285246,
+      "neg_mean": 18.021428571428572,
+      "neg_std": 6.71781466815843,
+      "skew": 1.30656412733567,
+      "n_zero": 0,
+      "modal_value": 15.0,
+      "modal_count": 42,
+      "modal_share": 0.15
+    },
+    {
+      "feature": "Tilt angle",
+      "block": "C",
+      "dtype": "int64",
+      "n_nan": 0,
+      "n_unique": 111,
+      "min": 5.0,
+      "max": 172.0,
+      "pos_mean": 85.24285714285715,
+      "pos_std": 18.613784413581037,
+      "neg_mean": 88.65714285714286,
+      "neg_std": 41.05598413757274,
+      "skew": 0.09899298848581722,
+      "n_zero": 0,
+      "modal_value": 90.0,
+      "modal_count": 16,
+      "modal_share": 0.05714285714285714
+    },
+    {
+      "feature": "Disordering",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 272,
+      "min": -1.57445,
+      "max": 0.88303,
+      "pos_mean": -0.09628921428571428,
+      "pos_std": 0.5151035720551572,
+      "neg_mean": 0.01463607142857143,
+      "neg_std": 0.43885474506136146,
+      "skew": -0.27653218688977366,
+      "n_zero": 0,
+      "modal_value": 0.19183,
+      "modal_count": 3,
+      "modal_share": 0.010714285714285714
+    },
+    {
+      "feature": "Linear Moment",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 274,
+      "min": 0.0,
+      "max": 0.56142,
+      "pos_mean": 0.3218918571428572,
+      "pos_std": 0.09435043348434856,
+      "neg_mean": 0.37075328571428573,
+      "neg_std": 0.10786067951209034,
+      "skew": 0.17616669711529803,
+      "n_zero": 1,
+      "modal_value": 0.25,
+      "modal_count": 3,
+      "modal_share": 0.010714285714285714
+    },
+    {
+      "feature": "Aggregation",
+      "block": "C",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 91,
+      "min": 0.0,
+      "max": 883.63098,
+      "pos_mean": 19.667577071428564,
+      "pos_std": 72.0804105213076,
+      "neg_mean": 32.84872635714286,
+      "neg_std": 129.9514132916236,
+      "skew": 5.850112876491244,
+      "n_zero": 190,
+      "modal_value": 0.0,
+      "modal_count": 190,
+      "modal_share": 0.6785714285714286
+    },
+    {
+      "feature": "Helical Weel",
+      "block": "A",
+      "dtype": "int64",
+      "n_nan": 0,
+      "n_unique": 25,
+      "min": 0.0,
+      "max": 250.0,
+      "pos_mean": 140.71428571428572,
+      "pos_std": 54.45138888297237,
+      "neg_mean": 93.85714285714286,
+      "neg_std": 56.842401266185654,
+      "skew": 0.17124880351050495,
+      "n_zero": 2,
+      "modal_value": 200.0,
+      "modal_count": 40,
+      "modal_share": 0.14285714285714285
+    },
+    {
+      "feature": "ppII Propensity",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 217,
+      "min": 0.0,
+      "max": 4.55909,
+      "pos_mean": 1.7164202142857143,
+      "pos_std": 1.1099364111103782,
+      "neg_mean": 1.057175142857143,
+      "neg_std": 0.6581400893924082,
+      "skew": 0.8978415061379752,
+      "n_zero": 8,
+      "modal_value": 0.28231,
+      "modal_count": 10,
+      "modal_share": 0.03571428571428571
+    },
+    {
+      "feature": "Amphiphilicity index",
+      "block": "A",
+      "dtype": "float64",
+      "n_nan": 0,
+      "n_unique": 254,
+      "min": 0.75562,
+      "max": 2.17,
+      "pos_mean": 0.9807152142857143,
+      "pos_std": 0.10211609541653666,
+      "neg_mean": 1.0224743571428572,
+      "neg_std": 0.16057613068904658,
+      "skew": 2.765156479832159,
+      "n_zero": 0,
+      "modal_value": 0.95,
+      "modal_count": 5,
+      "modal_share": 0.017857142857142856
+    }
+  ],
+  "single_feature_auc": [
+    {
+      "feature": "Isoelectric Point",
+      "auc": 0.7878316326530612,
+      "auc_abs": 0.7878316326530612,
+      "n": 280
+    },
+    {
+      "feature": "Charge",
+      "auc": 0.7656632653061224,
+      "auc_abs": 0.7656632653061224,
+      "n": 280
+    },
+    {
+      "feature": "Helical Weel",
+      "auc": 0.7278826530612245,
+      "auc_abs": 0.7278826530612245,
+      "n": 280
+    },
+    {
+      "feature": "Hydrophobic Moment",
+      "auc": 0.6882397959183674,
+      "auc_abs": 0.6882397959183674,
+      "n": 280
+    },
+    {
+      "feature": "Depth",
+      "auc": 0.33387755102040817,
+      "auc_abs": 0.6661224489795918,
+      "n": 280
+    },
+    {
+      "feature": "ppII Propensity",
+      "auc": 0.6648724489795919,
+      "auc_abs": 0.6648724489795919,
+      "n": 280
+    },
+    {
+      "feature": "Hydrophobicity",
+      "auc": 0.3469387755102041,
+      "auc_abs": 0.653061224489796,
+      "n": 280
+    },
+    {
+      "feature": "Linear Moment",
+      "auc": 0.35635204081632654,
+      "auc_abs": 0.6436479591836735,
+      "n": 280
+    },
+    {
+      "feature": "Disordering",
+      "auc": 0.4336989795918368,
+      "auc_abs": 0.5663010204081632,
+      "n": 280
+    },
+    {
+      "feature": "Amphiphilicity index",
+      "auc": 0.43500000000000005,
+      "auc_abs": 0.565,
+      "n": 280
+    },
+    {
+      "feature": "Tilt angle",
+      "auc": 0.48028061224489793,
+      "auc_abs": 0.5197193877551021,
+      "n": 280
+    },
+    {
+      "feature": "Aggregation",
+      "auc": 0.5085714285714286,
+      "auc_abs": 0.5085714285714286,
+      "n": 280
+    }
+  ],
+  "max_single_feature_auc": 0.7878316326530612,
+  "trivial_signal_warning": false,
+  "correlated_pairs": [
+    {
+      "a": "Disordering",
+      "b": "ppII Propensity",
+      "spearman": -0.82980917206337
+    },
+    {
+      "a": "Hydrophobicity",
+      "b": "Depth",
+      "spearman": 0.7437514729228014
+    },
+    {
+      "a": "Charge",
+      "b": "Isoelectric Point",
+      "spearman": 0.7208495797103287
+    },
+    {
+      "a": "Depth",
+      "b": "Helical Weel",
+      "spearman": -0.707820572894426
+    },
+    {
+      "a": "Charge",
+      "b": "ppII Propensity",
+      "spearman": 0.6999202347303909
+    },
+    {
+      "a": "Charge",
+      "b": "Disordering",
+      "spearman": -0.694931202283133
+    },
+    {
+      "a": "Depth",
+      "b": "Disordering",
+      "spearman": -0.6776751951540789
+    },
+    {
+      "a": "Disordering",
+      "b": "Aggregation",
+      "spearman": 0.6396847297303961
+    },
+    {
+      "a": "Hydrophobic Moment",
+      "b": "Helical Weel",
+      "spearman": 0.6056855208132709
+    },
+    {
+      "a": "Hydrophobicity",
+      "b": "Disordering",
+      "spearman": -0.5692408340116061
+    },
+    {
+      "a": "Depth",
+      "b": "Aggregation",
+      "spearman": -0.5459899331633091
+    },
+    {
+      "a": "Hydrophobicity",
+      "b": "Helical Weel",
+      "spearman": -0.5450673799651762
+    },
+    {
+      "a": "Aggregation",
+      "b": "ppII Propensity",
+      "spearman": -0.5082017392511261
+    }
+  ],
+  "ceiling_suspects": [
+    {
+      "feature": "Charge",
+      "value": 2.0,
+      "count": 41,
+      "share": 0.14642857142857144,
+      "pos": 19,
+      "neg": 22
+    },
+    {
+      "feature": "Isoelectric Point",
+      "value": 14.0,
+      "count": 124,
+      "share": 0.44285714285714284,
+      "pos": 90,
+      "neg": 34
+    },
+    {
+      "feature": "Depth",
+      "value": 15.0,
+      "count": 42,
+      "share": 0.15,
+      "pos": 28,
+      "neg": 14
+    },
+    {
+      "feature": "Aggregation",
+      "value": 0.0,
+      "count": 190,
+      "share": 0.6785714285714286,
+      "pos": 94,
+      "neg": 96
+    },
+    {
+      "feature": "Helical Weel",
+      "value": 200.0,
+      "count": 40,
+      "share": 0.14285714285714285,
+      "pos": 32,
+      "neg": 8
+    }
+  ],
+  "near_constant": [],
+  "heavy_tailed": [
+    "Aggregation",
+    "Amphiphilicity index"
+  ]
+}
