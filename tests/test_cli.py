@@ -139,3 +139,23 @@ def test_predict_frame_is_order_independent(tiny_model, synthetic):
     a, _ = predict_frame(bundle, synthetic[FEATURES].copy())
     b, _ = predict_frame(bundle, synthetic[list(reversed(FEATURES))].copy())
     assert (a == b).all()
+
+
+def test_threshold_override(tmp_path, tiny_model, synthetic):
+    inp = tmp_path / "t.csv"
+    synthetic.drop(columns=["label"]).to_csv(inp, index=False)
+    outs = {}
+    for thr, name in ((None, "default"), (0.5, "half")):
+        o = tmp_path / f"{name}.csv"
+        args = ["-m", "ampid.predict", "--model", str(tiny_model),
+                "--input", str(inp), "--out", str(o)]
+        if thr is not None:
+            args += ["--threshold", str(thr)]
+        r = _run(args)
+        assert r.returncode == 0, r.stderr
+        outs[name] = pd.read_csv(o)
+    # probabilities are unchanged; only the call changes
+    pd.testing.assert_series_equal(outs["default"]["prob_amp"], outs["half"]["prob_amp"])
+    expected = (outs["half"]["prob_amp"] >= 0.5).astype(int)
+    pd.testing.assert_series_equal(outs["half"]["prediction"], expected, check_names=False)
+    assert outs["half"]["prediction"].sum() <= outs["default"]["prediction"].sum()

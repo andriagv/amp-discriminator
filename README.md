@@ -65,7 +65,14 @@ same code path as training. Full rules:
 
 The decision threshold is **not 0.5** — it is chosen on out-of-fold
 cross-validation predictions and stored inside the model bundle, so it travels
-with the model.
+with the model. The stored value (0.255) favours recall hard: it calls 73% of
+everything AMP. For a balanced yes/no verdict, pass `--threshold 0.5`; the
+probabilities are identical either way, only the call changes.
+
+Note that the model uses **9 of the 12** contract columns: the three structural
+descriptors (`Depth`, `Tilt angle`, `Aggregation`) are accepted, validated, and
+then ignored, because the ablation showed they add nothing. `predict` prints the
+list of columns it actually used on every run.
 
 ## Data
 
