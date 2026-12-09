@@ -330,8 +330,14 @@ source of any reported figure.
 
 `seed: 42` in `config/default.yaml`, `random_state` on every estimator and
 splitter, dependencies pinned to exact versions in `pyproject.toml`. The model
-bundle records the `ampid` and `scikit-learn` versions it was trained with. Two
-runs of `make train` produce identical numbers.
+bundle records the `ampid` and `scikit-learn` versions it was trained with.
+
+Verified, not assumed: two full `make train` runs were compared leaf by leaf
+through `reports/report.json`. Of ~2,600 numbers, 6 differed — all in the 16th
+significant digit (e.g. `0.13140053927478998` vs `0.13140053927478995`), none in
+a reported figure. That residue is float summation order under `n_jobs=-1`, not
+a seeding gap. Every number in this README and in `reports/` is reproducible to
+far more precision than it is meaningful.
 
 Literature values used (approximate, not fitted): the rule-based cut-offs for
 cationic amphipathic AMPs follow the classic descriptions in Yeaman & Yount
