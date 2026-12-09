@@ -1,0 +1,1634 @@
+{
+  "meta": {
+    "ampid_version": "0.1.0",
+    "generated_utc": "2026-12-09T21:24:31+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "seed": 42,
+    "quick_mode": false,
+    "config": {
+      "seed": 42,
+      "data": {
+        "path": "data/raw/amp_discriminate_v2.xlsx",
+        "positive_sheet": "Positive_Training_set",
+        "negative_sheet": "Negative_Training_set"
+      },
+      "features": {
+        "block_a": [
+          "Hydrophobic Moment",
+          "Hydrophobicity",
+          "Charge",
+          "Isoelectric Point",
+          "Disordering",
+          "Linear Moment",
+          "Helical Weel",
+          "ppII Propensity",
+          "Amphiphilicity index"
+        ],
+        "block_c": [
+          "Depth",
+          "Tilt angle",
+          "Aggregation"
+        ],
+        "use_derived": true
+      },
+      "cv": {
+        "n_splits": 5,
+        "n_repeats": 5,
+        "grouped": true,
+        "n_groups": 40
+      },
+      "imbalance_ratios": [
+        1,
+        10,
+        100
+      ],
+      "bootstrap": {
+        "n": 2000
+      },
+      "threshold": {
+        "metric": "mcc"
+      },
+      "final_model": "auto"
+    },
+    "n_rows": 280,
+    "n_pos": 140,
+    "n_neg": 140,
+    "has_sequences": false,
+    "homology_filtering": "not possible - no sequences; feature-space clusters used as a surrogate",
+    "positive_definition": "NOT DOCUMENTED in the supplied data; question outstanding with the project owner"
+  },
+  "splits": {
+    "random": "RepeatedStratifiedKFold(5x5, seed=42)",
+    "grouped": "StratifiedGroupKFold(5) on feature-space clusters",
+    "cluster_report": {
+      "n_groups": 40,
+      "size_min": 1,
+      "size_max": 24,
+      "size_median": 6.0,
+      "pos_groups": 20,
+      "neg_groups": 20
+    }
+  },
+  "baselines": {
+    "rule_based": {
+      "rule": "Charge >= +2 AND Hydrophobic Moment >= 0.30",
+      "length_clause": "dropped - no length column in this dataset (brief asked for 8-50)",
+      "source": "approximate literature cut-offs for cationic amphipathic AMPs (Yeaman & Yount 2003; Fjell et al. 2012); not fitted",
+      "metrics": {
+        "mcc": 0.43524955700235735,
+        "auprc": 0.6408775510204081,
+        "auc": 0.7107142857142856,
+        "accuracy": 0.7107142857142857,
+        "f1": 0.7428571428571429,
+        "sensitivity": 0.8357142857142857,
+        "specificity": 0.5857142857142857,
+        "precision": 0.6685714285714286,
+        "brier": 0.2892857142857143,
+        "tp": 117,
+        "fp": 58,
+        "tn": 82,
+        "fn": 23,
+        "threshold": 0.5,
+        "auc_continuous_form": 0.7629336734693878
+      },
+      "note": "unfitted rule, so these are in-sample numbers only in the trivial sense: nothing was learned from the labels"
+    },
+    "single_feature_auc": [
+      {
+        "feature": "Isoelectric Point",
+        "auc": 0.7878316326530612,
+        "auc_abs": 0.7878316326530612,
+        "n": 280
+      },
+      {
+        "feature": "Charge",
+        "auc": 0.7656632653061224,
+        "auc_abs": 0.7656632653061224,
+        "n": 280
+      },
+      {
+        "feature": "Helical Weel",
+        "auc": 0.7278826530612245,
+        "auc_abs": 0.7278826530612245,
+        "n": 280
+      },
+      {
+        "feature": "Hydrophobic Moment",
+        "auc": 0.6882397959183674,
+        "auc_abs": 0.6882397959183674,
+        "n": 280
+      },
+      {
+        "feature": "Depth",
+        "auc": 0.33387755102040817,
+        "auc_abs": 0.6661224489795918,
+        "n": 280
+      },
+      {
+        "feature": "ppII Propensity",
+        "auc": 0.6648724489795919,
+        "auc_abs": 0.6648724489795919,
+        "n": 280
+      },
+      {
+        "feature": "Hydrophobicity",
+        "auc": 0.3469387755102041,
+        "auc_abs": 0.653061224489796,
+        "n": 280
+      },
+      {
+        "feature": "Linear Moment",
+        "auc": 0.35635204081632654,
+        "auc_abs": 0.6436479591836735,
+        "n": 280
+      },
+      {
+        "feature": "Disordering",
+        "auc": 0.4336989795918368,
+        "auc_abs": 0.5663010204081632,
+        "n": 280
+      },
+      {
+        "feature": "Amphiphilicity index",
+        "auc": 0.43500000000000005,
+        "auc_abs": 0.565,
+        "n": 280
+      },
+      {
+        "feature": "Tilt angle",
+        "auc": 0.48028061224489793,
+        "auc_abs": 0.5197193877551021,
+        "n": 280
+      },
+      {
+        "feature": "Aggregation",
+        "auc": 0.5085714285714286,
+        "auc_abs": 0.5085714285714286,
+        "n": 280
+      }
+    ]
+  },
+  "ablation": {
+    "protocol": "StratifiedGroupKFold on feature-space clusters, mean +- sd over folds",
+    "rows": [
+      {
+        "feature_set": "A (cheap only)",
+        "model": "logreg_l2",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 9,
+        "mcc_mean": 0.41428569924410796,
+        "mcc_std": 0.30520352262555756,
+        "auprc_mean": 0.7703900682566521,
+        "auprc_std": 0.1791773654491321,
+        "auc_mean": 0.804726175252491,
+        "auc_std": 0.16557713536047722
+      },
+      {
+        "feature_set": "A (cheap only)",
+        "model": "svm_rbf",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 9,
+        "mcc_mean": 0.32220262063701066,
+        "mcc_std": 0.2688790132649084,
+        "auprc_mean": 0.6728624984516544,
+        "auprc_std": 0.1833871547028792,
+        "auc_mean": 0.7262421204526468,
+        "auc_std": 0.1187841568636264
+      },
+      {
+        "feature_set": "A (cheap only)",
+        "model": "hist_gbdt",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 9,
+        "mcc_mean": 0.27739282877494736,
+        "mcc_std": 0.1894263606446909,
+        "auprc_mean": 0.6514205334087424,
+        "auprc_std": 0.2002133235835969,
+        "auc_mean": 0.7151035245772088,
+        "auc_std": 0.15582513039684862
+      },
+      {
+        "feature_set": "C (expensive only)",
+        "model": "logreg_l2",
+        "n_input_cols": 3,
+        "n_cols_after_derived": 3,
+        "mcc_mean": 0.19769879262784237,
+        "mcc_std": 0.11929356105689774,
+        "auprc_mean": 0.5884692437690225,
+        "auprc_std": 0.20365082921965302,
+        "auc_mean": 0.6043798856956751,
+        "auc_std": 0.10322640015396195
+      },
+      {
+        "feature_set": "C (expensive only)",
+        "model": "svm_rbf",
+        "n_input_cols": 3,
+        "n_cols_after_derived": 3,
+        "mcc_mean": 0.2801057969750828,
+        "mcc_std": 0.2276728292897807,
+        "auprc_mean": 0.6351820275552156,
+        "auprc_std": 0.23200276773069234,
+        "auc_mean": 0.6610143054879897,
+        "auc_std": 0.14568129421680628
+      },
+      {
+        "feature_set": "C (expensive only)",
+        "model": "hist_gbdt",
+        "n_input_cols": 3,
+        "n_cols_after_derived": 3,
+        "mcc_mean": 0.2513073184215992,
+        "mcc_std": 0.21243628143349308,
+        "auprc_mean": 0.647017723065731,
+        "auprc_std": 0.17578638774466354,
+        "auc_mean": 0.6450401358296096,
+        "auc_std": 0.058137757090613494
+      },
+      {
+        "feature_set": "A+C",
+        "model": "logreg_l2",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.32963590634376655,
+        "mcc_std": 0.2831605108319726,
+        "auprc_mean": 0.7376040359027852,
+        "auprc_std": 0.16508817745774326,
+        "auc_mean": 0.770845007687113,
+        "auc_std": 0.15714056152036543
+      },
+      {
+        "feature_set": "A+C",
+        "model": "svm_rbf",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.33883750858110756,
+        "mcc_std": 0.25674878242394805,
+        "auprc_mean": 0.6547191199958757,
+        "auprc_std": 0.20663272425204504,
+        "auc_mean": 0.7124818872187293,
+        "auc_std": 0.09739811926913505
+      },
+      {
+        "feature_set": "A+C",
+        "model": "hist_gbdt",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.23413767770444305,
+        "mcc_std": 0.26547755644195214,
+        "auprc_mean": 0.6464608867166606,
+        "auprc_std": 0.17254885017561483,
+        "auc_mean": 0.6853042584621531,
+        "auc_std": 0.15421597220918065
+      },
+      {
+        "feature_set": "A + derived(E)",
+        "model": "logreg_l2",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.39896391086364263,
+        "mcc_std": 0.2930860921445873,
+        "auprc_mean": 0.7691958967419794,
+        "auprc_std": 0.17974838161679282,
+        "auc_mean": 0.8061376482429115,
+        "auc_std": 0.16598297783066773
+      },
+      {
+        "feature_set": "A + derived(E)",
+        "model": "svm_rbf",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.2279648122453458,
+        "mcc_std": 0.2762447423307439,
+        "auprc_mean": 0.6631044188381408,
+        "auprc_std": 0.15163748557484993,
+        "auc_mean": 0.7039671250197566,
+        "auc_std": 0.1453962133483472
+      },
+      {
+        "feature_set": "A + derived(E)",
+        "model": "hist_gbdt",
+        "n_input_cols": 9,
+        "n_cols_after_derived": 12,
+        "mcc_mean": 0.23595082354665542,
+        "mcc_std": 0.20920635296390774,
+        "auprc_mean": 0.6385686577491171,
+        "auprc_std": 0.22000077423631728,
+        "auc_mean": 0.7090586759007811,
+        "auc_std": 0.15689531876606155
+      },
+      {
+        "feature_set": "A+C + derived(E)",
+        "model": "logreg_l2",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 17,
+        "mcc_mean": 0.27386603188980324,
+        "mcc_std": 0.2946381211502277,
+        "auprc_mean": 0.7253961158445217,
+        "auprc_std": 0.16206722581113908,
+        "auc_mean": 0.7676429676429677,
+        "auc_std": 0.15508885597942834
+      },
+      {
+        "feature_set": "A+C + derived(E)",
+        "model": "svm_rbf",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 17,
+        "mcc_mean": 0.19031025835649787,
+        "mcc_std": 0.2992353046831978,
+        "auprc_mean": 0.6687833826352206,
+        "auprc_std": 0.1379446402763183,
+        "auc_mean": 0.6938512538512539,
+        "auc_std": 0.13773004516903176
+      },
+      {
+        "feature_set": "A+C + derived(E)",
+        "model": "hist_gbdt",
+        "n_input_cols": 12,
+        "n_cols_after_derived": 17,
+        "mcc_mean": 0.2601966030380739,
+        "mcc_std": 0.25381685788674596,
+        "auprc_mean": 0.6440578058756006,
+        "auprc_std": 0.2035072267931657,
+        "auc_mean": 0.7007455575876629,
+        "auc_std": 0.1650342826780895
+      }
+    ],
+    "deltas_vs_A": {
+      "logreg_l2": {
+        "A (cheap only)": 0.0,
+        "C (expensive only)": -0.2165869066162656,
+        "A+C": -0.08464979290034141,
+        "A + derived(E)": -0.015321788380465329,
+        "A+C + derived(E)": -0.14041966735430472
+      },
+      "svm_rbf": {
+        "A (cheap only)": 0.0,
+        "C (expensive only)": -0.04209682366192785,
+        "A+C": 0.0166348879440969,
+        "A + derived(E)": -0.09423780839166487,
+        "A+C + derived(E)": -0.1318923622805128
+      },
+      "hist_gbdt": {
+        "A (cheap only)": 0.0,
+        "C (expensive only)": -0.026085510353348162,
+        "A+C": -0.043255151070504316,
+        "A + derived(E)": -0.041442005228291945,
+        "A+C + derived(E)": -0.01719622573687346
+      }
+    },
+    "selected_feature_set": {
+      "name": "A (cheap only)",
+      "columns": [
+        "Hydrophobic Moment",
+        "Hydrophobicity",
+        "Charge",
+        "Isoelectric Point",
+        "Disordering",
+        "Linear Moment",
+        "Helical Weel",
+        "ppII Propensity",
+        "Amphiphilicity index"
+      ],
+      "derived_enabled": false,
+      "criterion": "highest mean MCC over the three probe models under grouped CV"
+    }
+  },
+  "models": {
+    "logreg_l2": {
+      "random": {
+        "mcc_mean": 0.5777341377160531,
+        "mcc_std": 0.09167897042229174,
+        "auprc_mean": 0.853873120370039,
+        "auprc_std": 0.0534746163481811,
+        "auc_mean": 0.871938775510204,
+        "auc_std": 0.04166612435437719,
+        "accuracy_mean": 0.7857142857142857,
+        "accuracy_std": 0.04523417902848413,
+        "f1_mean": 0.7942265685737663,
+        "f1_std": 0.04352176551899401,
+        "sensitivity_mean": 0.8285714285714286,
+        "sensitivity_std": 0.06992464359804007,
+        "specificity_mean": 0.7428571428571431,
+        "specificity_std": 0.07985957062499248,
+        "precision_mean": 0.766972002674728,
+        "precision_std": 0.05620763037779422,
+        "brier_mean": 0.14375459642404298,
+        "brier_std": 0.02367125859899262,
+        "n_splits": 25,
+        "tp": 580,
+        "fp": 180,
+        "tn": 520,
+        "fn": 120
+      },
+      "grouped": {
+        "mcc_mean": 0.41428569924410796,
+        "mcc_std": 0.30520352262555756,
+        "auprc_mean": 0.7703900682566521,
+        "auprc_std": 0.1791773654491321,
+        "auc_mean": 0.804726175252491,
+        "auc_std": 0.16557713536047722,
+        "accuracy_mean": 0.6930528150564148,
+        "accuracy_std": 0.14659480256395202,
+        "f1_mean": 0.6804853168377287,
+        "f1_std": 0.17397698041093979,
+        "sensitivity_mean": 0.7253550543024228,
+        "sensitivity_std": 0.22958584415426922,
+        "specificity_mean": 0.714206072100809,
+        "specificity_std": 0.18362224631362112,
+        "precision_mean": 0.6781860565391975,
+        "precision_std": 0.22112989033798103,
+        "brier_mean": 0.21548679905309673,
+        "brier_std": 0.07250034503610064,
+        "n_splits": 5,
+        "tp": 101,
+        "fp": 44,
+        "tn": 96,
+        "fn": 39
+      },
+      "oof_threshold_grouped": 0.19654736744898205,
+      "oof_mcc_at_threshold_grouped": 0.5119697591726871,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.5119697591726871,
+        "auprc": 0.7145953750642717,
+        "auc": 0.7589795918367347,
+        "accuracy": 0.7321428571428571,
+        "f1": 0.7787610619469026,
+        "sensitivity": 0.9428571428571428,
+        "specificity": 0.5214285714285715,
+        "precision": 0.6633165829145728,
+        "brier": 0.21013756150755186,
+        "tp": 132,
+        "fp": 67,
+        "tn": 73,
+        "fn": 8,
+        "threshold": 0.19654736744898205
+      }
+    },
+    "logreg_l1": {
+      "random": {
+        "mcc_mean": 0.5804012970221952,
+        "mcc_std": 0.08935781086438177,
+        "auprc_mean": 0.8548661223941199,
+        "auprc_std": 0.05307138646525506,
+        "auc_mean": 0.8710204081632653,
+        "auc_std": 0.04180956943261312,
+        "accuracy_mean": 0.7864285714285714,
+        "accuracy_std": 0.04448782605013046,
+        "f1_mean": 0.7965574011795323,
+        "f1_std": 0.04165024113223304,
+        "sensitivity_mean": 0.8371428571428571,
+        "sensitivity_std": 0.0692218655243173,
+        "specificity_mean": 0.7357142857142859,
+        "specificity_std": 0.08438956475451086,
+        "precision_mean": 0.7643361230767605,
+        "precision_std": 0.05656177963628739,
+        "brier_mean": 0.14452428044188395,
+        "brier_std": 0.02410840126567469,
+        "n_splits": 25,
+        "tp": 586,
+        "fp": 185,
+        "tn": 515,
+        "fn": 114
+      },
+      "grouped": {
+        "mcc_mean": 0.396594571806647,
+        "mcc_std": 0.3298053001645218,
+        "auprc_mean": 0.7726406329064837,
+        "auprc_std": 0.17814928915229278,
+        "auc_mean": 0.8059895507263928,
+        "auc_std": 0.16231097576749964,
+        "accuracy_mean": 0.684939535301344,
+        "accuracy_std": 0.15737396968821843,
+        "f1_mean": 0.672718552446645,
+        "f1_std": 0.18330543572732064,
+        "sensitivity_mean": 0.718688387635756,
+        "sensitivity_std": 0.23809199824848723,
+        "specificity_mean": 0.7030949609896979,
+        "specificity_std": 0.1968282807037676,
+        "precision_mean": 0.6688989498836697,
+        "precision_std": 0.22824565566295255,
+        "brier_mean": 0.2141863804311563,
+        "brier_std": 0.07079049009398758,
+        "n_splits": 5,
+        "tp": 100,
+        "fp": 45,
+        "tn": 95,
+        "fn": 40
+      },
+      "oof_threshold_grouped": 0.21145522794775623,
+      "oof_mcc_at_threshold_grouped": 0.5119697591726871,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.5119697591726871,
+        "auprc": 0.711676152982326,
+        "auc": 0.7580612244897958,
+        "accuracy": 0.7321428571428571,
+        "f1": 0.7787610619469026,
+        "sensitivity": 0.9428571428571428,
+        "specificity": 0.5214285714285715,
+        "precision": 0.6633165829145728,
+        "brier": 0.20886346689039348,
+        "tp": 132,
+        "fp": 67,
+        "tn": 73,
+        "fn": 8,
+        "threshold": 0.21145522794775623
+      }
+    },
+    "svm_rbf": {
+      "random": {
+        "mcc_mean": 0.6614313976792568,
+        "mcc_std": 0.08195247328914972,
+        "auprc_mean": 0.8708395675597193,
+        "auprc_std": 0.05189867832746978,
+        "auc_mean": 0.8941326530612246,
+        "auc_std": 0.03520770155400399,
+        "accuracy_mean": 0.8257142857142857,
+        "accuracy_std": 0.04164965639175214,
+        "f1_mean": 0.835800370115005,
+        "f1_std": 0.03898541469133315,
+        "sensitivity_mean": 0.8885714285714286,
+        "sensitivity_std": 0.06863588240666464,
+        "specificity_mean": 0.7628571428571428,
+        "specificity_std": 0.08044307574536262,
+        "precision_mean": 0.7937345075730827,
+        "precision_std": 0.05470502995119077,
+        "brier_mean": 0.1255872949091041,
+        "brier_std": 0.02009813513592119,
+        "n_splits": 25,
+        "tp": 622,
+        "fp": 166,
+        "tn": 534,
+        "fn": 78
+      },
+      "grouped": {
+        "mcc_mean": 0.32220262063701066,
+        "mcc_std": 0.2688790132649084,
+        "auprc_mean": 0.6728624984516544,
+        "auprc_std": 0.1833871547028792,
+        "auc_mean": 0.7262421204526468,
+        "auc_std": 0.1187841568636264,
+        "accuracy_mean": 0.6170494313313849,
+        "accuracy_std": 0.1382711738642461,
+        "f1_mean": 0.5860062536371256,
+        "f1_std": 0.16319545097934252,
+        "sensitivity_mean": 0.6163575605680869,
+        "sensitivity_std": 0.29668605699111356,
+        "specificity_mean": 0.7079328131959711,
+        "specificity_std": 0.17513195125671566,
+        "precision_mean": 0.6609621155288823,
+        "precision_std": 0.22978723086202707,
+        "brier_mean": 0.2761230596772677,
+        "brier_std": 0.09808667625949793,
+        "n_splits": 5,
+        "tp": 83,
+        "fp": 46,
+        "tn": 94,
+        "fn": 57
+      },
+      "oof_threshold_grouped": 0.0684815914605627,
+      "oof_mcc_at_threshold_grouped": 0.33314830232638476,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.33314830232638476,
+        "auprc": 0.5858002145971279,
+        "auc": 0.6630102040816327,
+        "accuracy": 0.6428571428571429,
+        "f1": 0.7159090909090909,
+        "sensitivity": 0.9,
+        "specificity": 0.38571428571428573,
+        "precision": 0.5943396226415094,
+        "brier": 0.2722710098290013,
+        "tp": 126,
+        "fp": 86,
+        "tn": 54,
+        "fn": 14,
+        "threshold": 0.0684815914605627
+      }
+    },
+    "random_forest": {
+      "random": {
+        "mcc_mean": 0.6613125607396985,
+        "mcc_std": 0.06952692739993571,
+        "auprc_mean": 0.8684457736511103,
+        "auprc_std": 0.04842177162386558,
+        "auc_mean": 0.8885714285714286,
+        "auc_std": 0.03683715279503431,
+        "accuracy_mean": 0.8264285714285713,
+        "accuracy_std": 0.03553526561095071,
+        "f1_mean": 0.8371537994219288,
+        "f1_std": 0.032017948132042215,
+        "sensitivity_mean": 0.8914285714285713,
+        "sensitivity_std": 0.0499574649008507,
+        "specificity_mean": 0.7614285714285713,
+        "specificity_std": 0.06816970620104953,
+        "precision_mean": 0.7917743568266961,
+        "precision_std": 0.04659306711549396,
+        "brier_mean": 0.13140053927478998,
+        "brier_std": 0.019300543551863825,
+        "n_splits": 25,
+        "tp": 624,
+        "fp": 167,
+        "tn": 533,
+        "fn": 76
+      },
+      "grouped": {
+        "mcc_mean": 0.289039424011722,
+        "mcc_std": 0.23556361518706806,
+        "auprc_mean": 0.6132105054377532,
+        "auprc_std": 0.21231830442464691,
+        "auc_mean": 0.6865533339217549,
+        "auc_std": 0.15794235457011896,
+        "accuracy_mean": 0.5967851001821837,
+        "accuracy_std": 0.10466868213380394,
+        "f1_mean": 0.595206162851588,
+        "f1_std": 0.11320237207862507,
+        "sensitivity_mean": 0.650375939849624,
+        "sensitivity_std": 0.2548007655585197,
+        "specificity_mean": 0.6420808368176789,
+        "specificity_std": 0.22831478394517465,
+        "precision_mean": 0.6415435139573071,
+        "precision_std": 0.23459314318202695,
+        "brier_mean": 0.2812695106774922,
+        "brier_std": 0.05292420159829749,
+        "n_splits": 5,
+        "tp": 86,
+        "fp": 55,
+        "tn": 85,
+        "fn": 54
+      },
+      "oof_threshold_grouped": 0.07795714285714284,
+      "oof_mcc_at_threshold_grouped": 0.41695392396839687,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.41695392396839687,
+        "auprc": 0.5482745898705035,
+        "auc": 0.6415306122448979,
+        "accuracy": 0.6571428571428571,
+        "f1": 0.7419354838709677,
+        "sensitivity": 0.9857142857142858,
+        "specificity": 0.32857142857142857,
+        "precision": 0.5948275862068966,
+        "brier": 0.274901040856459,
+        "tp": 138,
+        "fp": 94,
+        "tn": 46,
+        "fn": 2,
+        "threshold": 0.07795714285714284
+      }
+    },
+    "extra_trees": {
+      "random": {
+        "mcc_mean": 0.6753377797206156,
+        "mcc_std": 0.06590311055018798,
+        "auprc_mean": 0.869867848603943,
+        "auprc_std": 0.04164381081900513,
+        "auc_mean": 0.8925,
+        "auc_std": 0.03296546190283563,
+        "accuracy_mean": 0.8307142857142857,
+        "accuracy_std": 0.033455346419991414,
+        "f1_mean": 0.844642431181529,
+        "f1_std": 0.0300781356284353,
+        "sensitivity_mean": 0.9199999999999998,
+        "sensitivity_std": 0.050801400698456844,
+        "specificity_mean": 0.7414285714285714,
+        "specificity_std": 0.06543288611267283,
+        "precision_mean": 0.7830600989490261,
+        "precision_std": 0.042261724199252615,
+        "brier_mean": 0.1315171028137213,
+        "brier_std": 0.016732295602744852,
+        "n_splits": 25,
+        "tp": 644,
+        "fp": 181,
+        "tn": 519,
+        "fn": 56
+      },
+      "grouped": {
+        "mcc_mean": 0.23076042460897525,
+        "mcc_std": 0.2843655863277595,
+        "auprc_mean": 0.6128000967484961,
+        "auprc_std": 0.20108279443009774,
+        "auc_mean": 0.6788021514337303,
+        "auc_std": 0.19349447816408408,
+        "accuracy_mean": 0.5696471890562961,
+        "accuracy_std": 0.11566272909388942,
+        "f1_mean": 0.5685006828474531,
+        "f1_std": 0.10301145030872623,
+        "sensitivity_mean": 0.6162238930659983,
+        "sensitivity_std": 0.250416539678407,
+        "specificity_mean": 0.6200712674396885,
+        "specificity_std": 0.2713090497523057,
+        "precision_mean": 0.6259523809523809,
+        "precision_std": 0.24315516261551176,
+        "brier_mean": 0.2716210046596548,
+        "brier_std": 0.05186054997375015,
+        "n_splits": 5,
+        "tp": 80,
+        "fp": 56,
+        "tn": 84,
+        "fn": 60
+      },
+      "oof_threshold_grouped": 0.10408610644031714,
+      "oof_mcc_at_threshold_grouped": 0.4605661864718383,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.4605661864718383,
+        "auprc": 0.5421921202760478,
+        "auc": 0.6366326530612245,
+        "accuracy": 0.675,
+        "f1": 0.7547169811320755,
+        "sensitivity": 1.0,
+        "specificity": 0.35,
+        "precision": 0.6060606060606061,
+        "brier": 0.26525869235484195,
+        "tp": 140,
+        "fp": 91,
+        "tn": 49,
+        "fn": 0,
+        "threshold": 0.10408610644031714
+      }
+    },
+    "hist_gbdt": {
+      "random": {
+        "mcc_mean": 0.6146197021159538,
+        "mcc_std": 0.0996428980768359,
+        "auprc_mean": 0.8791557122755647,
+        "auprc_std": 0.05277499904050791,
+        "auc_mean": 0.8924489795918366,
+        "auc_std": 0.03990213726666618,
+        "accuracy_mean": 0.8035714285714286,
+        "accuracy_std": 0.0499787369754365,
+        "f1_mean": 0.8097682558352025,
+        "f1_std": 0.049011642687723345,
+        "sensitivity_mean": 0.8385714285714285,
+        "sensitivity_std": 0.08060148038005123,
+        "specificity_mean": 0.7685714285714285,
+        "specificity_std": 0.09285714285714286,
+        "precision_mean": 0.7901517787061882,
+        "precision_std": 0.06900372069317512,
+        "brier_mean": 0.14407434509717595,
+        "brier_std": 0.034440277735568535,
+        "n_splits": 25,
+        "tp": 587,
+        "fp": 162,
+        "tn": 538,
+        "fn": 113
+      },
+      "grouped": {
+        "mcc_mean": 0.27739282877494736,
+        "mcc_std": 0.1894263606446909,
+        "auprc_mean": 0.6514205334087424,
+        "auprc_std": 0.2002133235835969,
+        "auc_mean": 0.7151035245772088,
+        "auc_std": 0.15582513039684862,
+        "accuracy_mean": 0.5904892775976243,
+        "accuracy_std": 0.10454633759253765,
+        "f1_mean": 0.5786938019914664,
+        "f1_std": 0.0998707998891842,
+        "sensitivity_mean": 0.6188471177944862,
+        "sensitivity_std": 0.2554517594567297,
+        "specificity_mean": 0.6619086619086619,
+        "specificity_std": 0.2004110977411207,
+        "precision_mean": 0.648831579552642,
+        "precision_std": 0.19236019955212053,
+        "brier_mean": 0.31982743995998286,
+        "brier_std": 0.08152975599023332,
+        "n_splits": 5,
+        "tp": 79,
+        "fp": 50,
+        "tn": 90,
+        "fn": 61
+      },
+      "oof_threshold_grouped": 0.019260813509182864,
+      "oof_mcc_at_threshold_grouped": 0.4252586358998573,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.4252586358998573,
+        "auprc": 0.6045151314062467,
+        "auc": 0.6756122448979592,
+        "accuracy": 0.6785714285714286,
+        "f1": 0.7471910112359551,
+        "sensitivity": 0.95,
+        "specificity": 0.40714285714285714,
+        "precision": 0.6157407407407407,
+        "brier": 0.3095968339159343,
+        "tp": 133,
+        "fp": 83,
+        "tn": 57,
+        "fn": 7,
+        "threshold": 0.019260813509182864
+      }
+    },
+    "soft_voting": {
+      "random": {
+        "mcc_mean": 0.6576673953493707,
+        "mcc_std": 0.0793022608697081,
+        "auprc_mean": 0.8887194425793229,
+        "auprc_std": 0.0491037616352949,
+        "auc_mean": 0.9010714285714286,
+        "auc_std": 0.03623826029341686,
+        "accuracy_mean": 0.825,
+        "accuracy_std": 0.03959563897514902,
+        "f1_mean": 0.8336456669887709,
+        "f1_std": 0.03865100488377787,
+        "sensitivity_mean": 0.8785714285714286,
+        "sensitivity_std": 0.0643848442047141,
+        "specificity_mean": 0.7714285714285716,
+        "specificity_std": 0.07068060766093996,
+        "precision_mean": 0.7968053484339096,
+        "precision_std": 0.05103874183103373,
+        "brier_mean": 0.12454839657482561,
+        "brier_std": 0.02097355067949658,
+        "n_splits": 25,
+        "tp": 615,
+        "fp": 160,
+        "tn": 540,
+        "fn": 85
+      },
+      "grouped": {
+        "mcc_mean": 0.32885587781266923,
+        "mcc_std": 0.21297414739946618,
+        "auprc_mean": 0.6810732508988028,
+        "auprc_std": 0.17246681815747136,
+        "auc_mean": 0.7583732467942994,
+        "auc_std": 0.14854431666487974,
+        "accuracy_mean": 0.6178216791350875,
+        "accuracy_std": 0.10940114128208663,
+        "f1_mean": 0.6092619845472566,
+        "f1_std": 0.127104982332151,
+        "sensitivity_mean": 0.6617543859649123,
+        "sensitivity_std": 0.26650907162234116,
+        "specificity_mean": 0.6701337701337702,
+        "specificity_std": 0.2218110754049652,
+        "precision_mean": 0.6665004013301227,
+        "precision_std": 0.22689793036736686,
+        "brier_mean": 0.25663721380820465,
+        "brier_std": 0.06475431697262013,
+        "n_splits": 5,
+        "tp": 86,
+        "fp": 50,
+        "tn": 90,
+        "fn": 54
+      },
+      "oof_threshold_grouped": 0.11641013403026017,
+      "oof_mcc_at_threshold_grouped": 0.46525042788159493,
+      "oof_metrics_at_threshold_grouped": {
+        "mcc": 0.46525042788159493,
+        "auprc": 0.6056401878064344,
+        "auc": 0.6892857142857143,
+        "accuracy": 0.6964285714285714,
+        "f1": 0.7605633802816901,
+        "sensitivity": 0.9642857142857143,
+        "specificity": 0.42857142857142855,
+        "precision": 0.627906976744186,
+        "brier": 0.2512317953673963,
+        "tp": 135,
+        "fp": 80,
+        "tn": 60,
+        "fn": 5,
+        "threshold": 0.11641013403026017
+      }
+    }
+  },
+  "random_vs_grouped_auc_gap": {
+    "logreg_l2": 0.06721260025771303,
+    "logreg_l1": 0.06503085743687254,
+    "svm_rbf": 0.16789053260857778,
+    "random_forest": 0.20201809464967369,
+    "extra_trees": 0.2136978485662696,
+    "hist_gbdt": 0.17734545501462773,
+    "soft_voting": 0.14269818177712923
+  },
+  "nested_cv": {
+    "model": "logreg_l2",
+    "grid": {
+      "clf__C": [
+        "0.03",
+        "0.1",
+        "0.3",
+        "1.0",
+        "3.0",
+        "10.0"
+      ]
+    },
+    "outer": {
+      "mcc_mean": 0.41428569924410796,
+      "mcc_std": 0.30520352262555756,
+      "auprc_mean": 0.7719468473083874,
+      "auprc_std": 0.17627115160681694,
+      "auc_mean": 0.8048089374405164,
+      "auc_std": 0.16274802059447488,
+      "accuracy_mean": 0.6930528150564148,
+      "accuracy_std": 0.14659480256395202,
+      "f1_mean": 0.6804853168377287,
+      "f1_std": 0.17397698041093979,
+      "sensitivity_mean": 0.7253550543024228,
+      "sensitivity_std": 0.22958584415426922,
+      "specificity_mean": 0.714206072100809,
+      "specificity_std": 0.18362224631362112,
+      "precision_mean": 0.6781860565391975,
+      "precision_std": 0.22112989033798103,
+      "brier_mean": 0.21906218378656223,
+      "brier_std": 0.07628577888078303,
+      "n_splits": 5,
+      "tp": 101,
+      "fp": 44,
+      "tn": 96,
+      "fn": 39
+    },
+    "params_per_outer_fold": [
+      {
+        "clf__C": 3.0
+      },
+      {
+        "clf__C": 3.0
+      },
+      {
+        "clf__C": 10.0
+      },
+      {
+        "clf__C": 1.0
+      },
+      {
+        "clf__C": 3.0
+      }
+    ],
+    "params_unstable": true,
+    "oof_threshold": 0.22935816591743788,
+    "oof_metrics_at_threshold": {
+      "mcc": 0.5047146145152359,
+      "auprc": 0.7118398505066389,
+      "auc": 0.7584183673469387,
+      "accuracy": 0.7357142857142858,
+      "f1": 0.7757575757575758,
+      "sensitivity": 0.9142857142857143,
+      "specificity": 0.5571428571428572,
+      "precision": 0.6736842105263158,
+      "brier": 0.21352988128172978,
+      "tp": 128,
+      "fp": 62,
+      "tn": 78,
+      "fn": 12,
+      "threshold": 0.22935816591743788
+    },
+    "note": "outer-fold numbers are the honest estimate of the tuned model; if params_unstable is true, the tuning is not identifying a stable optimum at this sample size"
+  },
+  "calibration": {
+    "uncalibrated": {
+      "brier": 0.21013756150755186,
+      "bins": {
+        "mean_predicted": [
+          0.0032453762675724814,
+          0.050718067506155644,
+          0.14147801175779923,
+          0.29763238884663806,
+          0.44191978210833466,
+          0.5876091888371422,
+          0.7076867986414085,
+          0.7995458043283324,
+          0.8750730512660401,
+          0.9708824780011351
+        ],
+        "observed_fraction": [
+          0.03571428571428571,
+          0.0,
+          0.32142857142857145,
+          0.6428571428571429,
+          0.5,
+          0.7857142857142857,
+          0.7857142857142857,
+          0.5,
+          0.6785714285714286,
+          0.75
+        ]
+      },
+      "ece": 0.16595049974999113
+    },
+    "candidates": {
+      "isotonic": {
+        "brier": 0.2261196707807502,
+        "bins": {
+          "mean_predicted": [
+            0.0,
+            0.03779943945562747,
+            0.09278221447878723,
+            0.2511306382018651,
+            0.4236371712704063,
+            0.6021330765447654,
+            0.7207978500192835,
+            0.8204227577994528,
+            0.9115099339051153,
+            0.9897499068296339
+          ],
+          "observed_fraction": [
+            0.075,
+            0.0,
+            0.2727272727272727,
+            0.5714285714285714,
+            0.7142857142857143,
+            0.75,
+            0.6785714285714286,
+            0.7142857142857143,
+            0.4642857142857143,
+            0.7857142857142857
+          ]
+        },
+        "ece": 0.18511812030977046,
+        "grouped": {
+          "mcc_mean": 0.34711053522121577,
+          "mcc_std": 0.4029469734798726,
+          "auprc_mean": 0.764351920042569,
+          "auprc_std": 0.17695194827624097,
+          "auc_mean": 0.7971554808396915,
+          "auc_std": 0.1733283450684915,
+          "accuracy_mean": 0.6636764746972527,
+          "accuracy_std": 0.1978670370158241,
+          "f1_mean": 0.625569022377533,
+          "f1_std": 0.2569281214859995,
+          "sensitivity_mean": 0.6725730994152046,
+          "sensitivity_std": 0.32977481375894563,
+          "specificity_mean": 0.6946571999203579,
+          "specificity_std": 0.16205204572512605,
+          "precision_mean": 0.6261770569471807,
+          "precision_std": 0.25096073737178015,
+          "brier_mean": 0.23110454832588473,
+          "brier_std": 0.0926720045698157,
+          "n_splits": 5,
+          "tp": 95,
+          "fp": 46,
+          "tn": 94,
+          "fn": 45
+        },
+        "oof_threshold": 0.09619997363658231,
+        "oof_metrics_at_threshold": {
+          "mcc": 0.5461186812727502,
+          "auprc": 0.673909537480047,
+          "auc": 0.7412244897959184,
+          "accuracy": 0.7428571428571429,
+          "f1": 0.7906976744186046,
+          "sensitivity": 0.9714285714285714,
+          "specificity": 0.5142857142857142,
+          "precision": 0.6666666666666666,
+          "brier": 0.2261196707807502,
+          "tp": 136,
+          "fp": 68,
+          "tn": 72,
+          "fn": 4,
+          "threshold": 0.09619997363658231
+        }
+      },
+      "sigmoid": {
+        "brier": 0.20085838468883632,
+        "bins": {
+          "mean_predicted": [
+            0.017717940132735675,
+            0.11002372350529709,
+            0.21457200579182475,
+            0.3582186108200828,
+            0.467507411601424,
+            0.5787271692223771,
+            0.6676639459141943,
+            0.7454856317373518,
+            0.8135319776281331,
+            0.9319853918606341
+          ],
+          "observed_fraction": [
+            0.03571428571428571,
+            0.0,
+            0.32142857142857145,
+            0.6428571428571429,
+            0.5357142857142857,
+            0.7857142857142857,
+            0.75,
+            0.5714285714285714,
+            0.6071428571428571,
+            0.75
+          ]
+        },
+        "ece": 0.14394767841059206,
+        "grouped": {
+          "mcc_mean": 0.408623266131091,
+          "mcc_std": 0.3059254092952012,
+          "auprc_mean": 0.7702258373544224,
+          "auprc_std": 0.18047589397947522,
+          "auc_mean": 0.8045489645489645,
+          "auc_std": 0.16817138371473633,
+          "accuracy_mean": 0.6892792301507544,
+          "accuracy_std": 0.14667479777441536,
+          "f1_mean": 0.6824630793037474,
+          "f1_std": 0.1692825710205221,
+          "sensitivity_mean": 0.7348788638262322,
+          "sensitivity_std": 0.21732621705678096,
+          "specificity_mean": 0.697831803094961,
+          "specificity_std": 0.20127940082079035,
+          "precision_mean": 0.6740507518796993,
+          "precision_std": 0.22528134812073833,
+          "brier_mean": 0.20561172906056396,
+          "brier_std": 0.05629216589327439,
+          "n_splits": 5,
+          "tp": 102,
+          "fp": 46,
+          "tn": 94,
+          "fn": 38
+        },
+        "oof_threshold": 0.25503005649596805,
+        "oof_metrics_at_threshold": {
+          "mcc": 0.5139940529625885,
+          "auprc": 0.7093143864617537,
+          "auc": 0.7550510204081633,
+          "accuracy": 0.7285714285714285,
+          "f1": 0.7790697674418605,
+          "sensitivity": 0.9571428571428572,
+          "specificity": 0.5,
+          "precision": 0.6568627450980392,
+          "brier": 0.20085838468883632,
+          "tp": 134,
+          "fp": 70,
+          "tn": 70,
+          "fn": 6,
+          "threshold": 0.25503005649596805
+        }
+      }
+    },
+    "decision": {
+      "apply_calibration": true,
+      "method": "sigmoid",
+      "rule": "apply CalibratedClassifierCV only if it improves the out-of-fold Brier score"
+    }
+  },
+  "threshold": {
+    "value": 0.25503005649596805,
+    "metric": "mcc",
+    "applies_to": "logreg_l2 + sigmoid calibration",
+    "selected_on": "pooled out-of-fold predictions of the grouped CV for the pipeline that is shipped (calibration included); never on any held-out test data",
+    "bootstrap_spread": {
+      "p05": 0.15695152171164534,
+      "p50": 0.26276515422154534,
+      "p95": 0.33111641181072105,
+      "note": "how far the MCC-optimal threshold moves when the sample is resampled. A wide spread means the exact value is not identified by 280 rows and should not be read as precise."
+    },
+    "metrics_at_0.5": {
+      "mcc": 0.40065466492249974,
+      "auprc": 0.7093143864617537,
+      "auc": 0.7550510204081633,
+      "accuracy": 0.7,
+      "f1": 0.7083333333333334,
+      "sensitivity": 0.7285714285714285,
+      "specificity": 0.6714285714285714,
+      "precision": 0.6891891891891891,
+      "brier": 0.20085838468883632,
+      "tp": 102,
+      "fp": 46,
+      "tn": 94,
+      "fn": 38,
+      "threshold": 0.5
+    },
+    "metrics_at_threshold": {
+      "mcc": 0.5139940529625885,
+      "auprc": 0.7093143864617537,
+      "auc": 0.7550510204081633,
+      "accuracy": 0.7285714285714285,
+      "f1": 0.7790697674418605,
+      "sensitivity": 0.9571428571428572,
+      "specificity": 0.5,
+      "precision": 0.6568627450980392,
+      "brier": 0.20085838468883632,
+      "tp": 134,
+      "fp": 70,
+      "tn": 70,
+      "fn": 6,
+      "threshold": 0.25503005649596805
+    },
+    "before_calibration": {
+      "value": 0.19654736744898205,
+      "score_at_threshold": 0.5119697591726871,
+      "metrics_at_threshold": {
+        "mcc": 0.5119697591726871,
+        "auprc": 0.7145953750642717,
+        "auc": 0.7589795918367347,
+        "accuracy": 0.7321428571428571,
+        "f1": 0.7787610619469026,
+        "sensitivity": 0.9428571428571428,
+        "specificity": 0.5214285714285715,
+        "precision": 0.6633165829145728,
+        "brier": 0.21013756150755186,
+        "tp": 132,
+        "fp": 67,
+        "tn": 73,
+        "fn": 8,
+        "threshold": 0.19654736744898205
+      }
+    }
+  },
+  "imbalance_simulation": {
+    "note": "training data is 1:1; AUPRC recomputed by subsampling to neg:pos ratios. 'baseline_auprc' is the prevalence, i.e. what random ranking would score.",
+    "results": {
+      "1:1": {
+        "auprc_mean": 0.7093143864617539,
+        "auprc_std": 2.2260180681725107e-16,
+        "baseline_auprc": 0.5,
+        "achieved_ratio": 1.0,
+        "subsampled": "negatives",
+        "n_pos_used": 140.0,
+        "n_neg_used": 140.0,
+        "reliable": true
+      },
+      "1:10": {
+        "auprc_mean": 0.260577064042353,
+        "auprc_std": 0.08968148656037485,
+        "baseline_auprc": 0.09090909090909091,
+        "achieved_ratio": 10.0,
+        "subsampled": "positives",
+        "n_pos_used": 14.0,
+        "n_neg_used": 140.0,
+        "reliable": true
+      },
+      "1:100": {
+        "auprc_mean": 0.13171236060090213,
+        "auprc_std": 0.2723763398504876,
+        "baseline_auprc": 0.0070921985815602835,
+        "achieved_ratio": 140.0,
+        "subsampled": "positives",
+        "n_pos_used": 1.0,
+        "n_neg_used": 140.0,
+        "reliable": false
+      }
+    }
+  },
+  "bootstrap_ci": {
+    "auc": {
+      "metric": "auc",
+      "point": 0.7550510204081633,
+      "lo": 0.6974987244897959,
+      "hi": 0.8079170918367347,
+      "n_boot": 2000
+    },
+    "auprc": {
+      "metric": "auprc",
+      "point": 0.7093143864617537,
+      "lo": 0.6483051271314391,
+      "hi": 0.7718685016615997,
+      "n_boot": 2000
+    },
+    "mcc": {
+      "metric": "mcc",
+      "point": 0.5139940529625885,
+      "lo": 0.4302003642364626,
+      "hi": 0.5951818637802929,
+      "n_boot": 2000
+    }
+  },
+  "model_comparisons": {
+    "best_vs_runner_up": {
+      "a": "logreg_l2",
+      "b": "logreg_l1",
+      "metric": "auc",
+      "diff_point": 0.000918367346938842,
+      "lo": -0.0026020408163264256,
+      "hi": 0.004387755102040813,
+      "p_a_better": 0.699
+    },
+    "best_vs_rule_based": {
+      "a": "logreg_l2",
+      "b": "rule_based",
+      "metric": "auc",
+      "diff_point": -0.003954081632653095,
+      "lo": -0.055080357142857285,
+      "hi": 0.04579145408163263,
+      "p_a_better": 0.4445
+    },
+    "best_under_random_cv_vs_rule_based": {
+      "a": "logreg_l2 (random CV)",
+      "b": "rule_based",
+      "metric": "auc",
+      "diff_point": 0.10696428571428562,
+      "lo": 0.05933673469387757,
+      "hi": 0.1590420918367348,
+      "p_a_better": 1.0,
+      "note": "the same comparison under random folds, for contrast: the grouped protocol is deliberately harsh, random folds are deliberately optimistic, and the rule is unfitted either way"
+    },
+    "best_vs_logreg_l2": {
+      "a": "logreg_l2",
+      "b": "logreg_l2",
+      "metric": "auc",
+      "diff_point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p_a_better": 0.0
+    },
+    "reading": "a 95% CI for the difference that contains 0 means the two are not distinguishable on this sample"
+  },
+  "permutation_importance": [
+    {
+      "feature": "Hydrophobicity",
+      "block": "A",
+      "drop_in_mcc_mean": 0.12546100855093983,
+      "drop_in_mcc_std": 0.1902411709134793
+    },
+    {
+      "feature": "Helical Weel",
+      "block": "A",
+      "drop_in_mcc_mean": 0.10889932885722761,
+      "drop_in_mcc_std": 0.2679133604848334
+    },
+    {
+      "feature": "Charge",
+      "block": "A",
+      "drop_in_mcc_mean": 0.10188753084318439,
+      "drop_in_mcc_std": 0.23027040125861803
+    },
+    {
+      "feature": "ppII Propensity",
+      "block": "A",
+      "drop_in_mcc_mean": 0.061690784076774176,
+      "drop_in_mcc_std": 0.05675460964117369
+    },
+    {
+      "feature": "Linear Moment",
+      "block": "A",
+      "drop_in_mcc_mean": 0.04788209087399015,
+      "drop_in_mcc_std": 0.09343122220337706
+    },
+    {
+      "feature": "Amphiphilicity index",
+      "block": "A",
+      "drop_in_mcc_mean": 0.030949861690229293,
+      "drop_in_mcc_std": 0.02852211188717947
+    },
+    {
+      "feature": "Isoelectric Point",
+      "block": "A",
+      "drop_in_mcc_mean": 0.009421213657206846,
+      "drop_in_mcc_std": 0.0911445544705705
+    },
+    {
+      "feature": "Disordering",
+      "block": "A",
+      "drop_in_mcc_mean": 0.0018364440645415934,
+      "drop_in_mcc_std": 0.01284899554781522
+    },
+    {
+      "feature": "Hydrophobic Moment",
+      "block": "A",
+      "drop_in_mcc_mean": -0.010240328106855549,
+      "drop_in_mcc_std": 0.03989703162377375
+    }
+  ],
+  "shap": {
+    "available": true,
+    "explainer": "shap.Explainer (permutation) on predict_proba",
+    "mean_abs_shap": [
+      {
+        "feature": "Charge",
+        "mean_abs_shap": 0.1325783317052684
+      },
+      {
+        "feature": "Hydrophobicity",
+        "mean_abs_shap": 0.11709585975971713
+      },
+      {
+        "feature": "Helical Weel",
+        "mean_abs_shap": 0.10556041313388938
+      },
+      {
+        "feature": "ppII Propensity",
+        "mean_abs_shap": 0.08389765445855638
+      },
+      {
+        "feature": "Isoelectric Point",
+        "mean_abs_shap": 0.056969742465759206
+      },
+      {
+        "feature": "Linear Moment",
+        "mean_abs_shap": 0.040549454484858805
+      },
+      {
+        "feature": "Hydrophobic Moment",
+        "mean_abs_shap": 0.02046754863630264
+      },
+      {
+        "feature": "Amphiphilicity index",
+        "mean_abs_shap": 0.01580221618410754
+      },
+      {
+        "feature": "Disordering",
+        "mean_abs_shap": 0.011074942214593134
+      }
+    ]
+  },
+  "hardest_errors": [
+    {
+      "idx": 165,
+      "y": 0,
+      "prob": 0.9378860270627154,
+      "confidence": 0.6828559705667474,
+      "Hydrophobic Moment": 0.75543,
+      "Hydrophobicity": -0.45923,
+      "Charge": 2,
+      "Isoelectric Point": 14.0,
+      "Disordering": 0.70253,
+      "Linear Moment": 0.55523,
+      "Helical Weel": 230,
+      "ppII Propensity": 0.28231,
+      "Amphiphilicity index": 0.93385,
+      "kind": "FP"
+    },
+    {
+      "idx": 145,
+      "y": 0,
+      "prob": 0.922662278321655,
+      "confidence": 0.6676322218256869,
+      "Hydrophobic Moment": 0.67492,
+      "Hydrophobicity": -0.33308,
+      "Charge": 3,
+      "Isoelectric Point": 14.0,
+      "Disordering": -0.11229,
+      "Linear Moment": 0.39855,
+      "Helical Weel": 130,
+      "ppII Propensity": 3.23,
+      "Amphiphilicity index": 1.01692,
+      "kind": "FP"
+    },
+    {
+      "idx": 206,
+      "y": 0,
+      "prob": 0.904704408788174,
+      "confidence": 0.6496743522922059,
+      "Hydrophobic Moment": 0.90494,
+      "Hydrophobicity": 0.87353,
+      "Charge": 7,
+      "Isoelectric Point": 14.0,
+      "Disordering": 0.02872,
+      "Linear Moment": 0.18157,
+      "Helical Weel": 210,
+      "ppII Propensity": 1.29529,
+      "Amphiphilicity index": 0.90059,
+      "kind": "FP"
+    },
+    {
+      "idx": 149,
+      "y": 0,
+      "prob": 0.902119059621447,
+      "confidence": 0.647089003125479,
+      "Hydrophobic Moment": 0.54189,
+      "Hydrophobicity": 0.03846,
+      "Charge": 5,
+      "Isoelectric Point": 12.18004,
+      "Disordering": -0.45256,
+      "Linear Moment": 0.35173,
+      "Helical Weel": 110,
+      "ppII Propensity": 3.35615,
+      "Amphiphilicity index": 0.99615,
+      "kind": "FP"
+    },
+    {
+      "idx": 211,
+      "y": 0,
+      "prob": 0.9019697242498055,
+      "confidence": 0.6469396677538375,
+      "Hydrophobic Moment": 0.46535,
+      "Hydrophobicity": 0.74625,
+      "Charge": 10,
+      "Isoelectric Point": 14.0,
+      "Disordering": -0.62077,
+      "Linear Moment": 0.17138,
+      "Helical Weel": 60,
+      "ppII Propensity": 1.60688,
+      "Amphiphilicity index": 0.9725,
+      "kind": "FP"
+    },
+    {
+      "idx": 153,
+      "y": 0,
+      "prob": 0.8947841298216316,
+      "confidence": 0.6397540733256635,
+      "Hydrophobic Moment": 0.55838,
+      "Hydrophobicity": -0.01583,
+      "Charge": 3,
+      "Isoelectric Point": 14.0,
+      "Disordering": 0.031,
+      "Linear Moment": 0.39128,
+      "Helical Weel": 190,
+      "ppII Propensity": 2.34417,
+      "Amphiphilicity index": 0.95,
+      "kind": "FP"
+    },
+    {
+      "idx": 218,
+      "y": 0,
+      "prob": 0.8905116474526096,
+      "confidence": 0.6354815909566416,
+      "Hydrophobic Moment": 0.90335,
+      "Hydrophobicity": 1.23625,
+      "Charge": 12,
+      "Isoelectric Point": 14.0,
+      "Disordering": -1.07069,
+      "Linear Moment": 0.30394,
+      "Helical Weel": 40,
+      "ppII Propensity": 2.06563,
+      "Amphiphilicity index": 0.96375,
+      "kind": "FP"
+    },
+    {
+      "idx": 148,
+      "y": 0,
+      "prob": 0.8677504916680501,
+      "confidence": 0.6127204351720821,
+      "Hydrophobic Moment": 0.64423,
+      "Hydrophobicity": 0.404,
+      "Charge": 6,
+      "Isoelectric Point": 14.0,
+      "Disordering": 0.07527,
+      "Linear Moment": 0.2361,
+      "Helical Weel": 90,
+      "ppII Propensity": 1.68533,
+      "Amphiphilicity index": 0.88667,
+      "kind": "FP"
+    },
+    {
+      "idx": 220,
+      "y": 0,
+      "prob": 0.8534355730698617,
+      "confidence": 0.5984055165738937,
+      "Hydrophobic Moment": 0.75989,
+      "Hydrophobicity": -0.25,
+      "Charge": 2,
+      "Isoelectric Point": 14.0,
+      "Disordering": 0.69969,
+      "Linear Moment": 0.52152,
+      "Helical Weel": 200,
+      "ppII Propensity": 0.30583,
+      "Amphiphilicity index": 0.905,
+      "kind": "FP"
+    },
+    {
+      "idx": 210,
+      "y": 0,
+      "prob": 0.8509831527865366,
+      "confidence": 0.5959530962905686,
+      "Hydrophobic Moment": 1.20405,
+      "Hydrophobicity": 1.13,
+      "Charge": 9,
+      "Isoelectric Point": 14.0,
+      "Disordering": -0.67915,
+      "Linear Moment": 0.27397,
+      "Helical Weel": 130,
+      "ppII Propensity": 2.01,
+      "Amphiphilicity index": 0.98071,
+      "kind": "FP"
+    }
+  ],
+  "error_profile": {
+    "n_fp": 10,
+    "n_fn": 0,
+    "profile": {
+      "FP": {
+        "n": 10,
+        "most_atypical_features": [
+          {
+            "feature": "Charge",
+            "z_vs_own_class_mean": 1.2477512385921463
+          },
+          {
+            "feature": "Isoelectric Point",
+            "z_vs_own_class_mean": 1.2419895837185404
+          },
+          {
+            "feature": "ppII Propensity",
+            "z_vs_own_class_mean": 0.7854758880993489
+          },
+          {
+            "feature": "Hydrophobic Moment",
+            "z_vs_own_class_mean": 0.7678523876532739
+          },
+          {
+            "feature": "Helical Weel",
+            "z_vs_own_class_mean": 0.7484651284999648
+          }
+        ]
+      }
+    }
+  },
+  "final_model": {
+    "threshold": 0.25503005649596805,
+    "columns": [
+      "Hydrophobic Moment",
+      "Hydrophobicity",
+      "Charge",
+      "Isoelectric Point",
+      "Disordering",
+      "Linear Moment",
+      "Helical Weel",
+      "ppII Propensity",
+      "Amphiphilicity index"
+    ],
+    "derived_enabled": false,
+    "model_name": "logreg_l2",
+    "calibration": "sigmoid",
+    "feature_set": "A (cheap only)",
+    "ampid_version": "0.1.0",
+    "sklearn_version": "1.6.1",
+    "trained_utc": "2026-12-09T21:24:31+00:00",
+    "seed": 42,
+    "label_encoding": {
+      "1": "AMP",
+      "0": "non-AMP"
+    },
+    "positive_definition": "NOT DOCUMENTED in the supplied data; question outstanding with the project owner"
+  }
+}
