@@ -1,0 +1,45 @@
+# All tunables live here. Nothing in ampid/ hard-codes a number that belongs in this file.
+seed: 42
+
+data:
+  path: data/raw/amp_discriminate_v2.xlsx
+  positive_sheet: Positive_Training_set
+  negative_sheet: Negative_Training_set
+
+features:
+  # Block A: descriptors that are, in principle, computable from sequence alone.
+  block_a:
+    - Hydrophobic Moment
+    - Hydrophobicity
+    - Charge
+    - Isoelectric Point
+    - Disordering
+    - Linear Moment
+    - Helical Weel
+    - ppII Propensity
+    - Amphiphilicity index
+  # Block C: structural / experimental descriptors, usually unavailable for a new candidate.
+  block_c:
+    - Depth
+    - Tilt angle
+    - Aggregation
+  # Block E: derived transforms of A+C (ceiling flags, log1p of heavy tails, interactions).
+  use_derived: true
+  # Blocks B (AAC/DPC/CTD) and D (ESM-2 embeddings) need amino-acid sequences,
+  # which this dataset does not contain. See docs/data_contract.md.
+
+cv:
+  n_splits: 5
+  n_repeats: 5
+  grouped: true          # also run GroupKFold on feature-space clusters (homology surrogate)
+  n_groups: 40
+
+imbalance_ratios: [1, 10, 100]
+
+bootstrap:
+  n: 2000
+
+threshold:
+  metric: mcc           # chosen on out-of-fold predictions only
+
+final_model: auto        # "auto" = best mean MCC under the grouped protocol, ties broken by AUPRC

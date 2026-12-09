@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ampid"
+version = "0.1.0"
+description = "Reproducible AMP vs non-AMP peptide discriminator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# Pinned exactly: the brief requires that two runs give the same numbers, and
+# scikit-learn in particular changes defaults and even estimator signatures
+# between minor releases.
+dependencies = [
+  "numpy==2.5.3",
+  "pandas==3.0.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.6.1",
+  "joblib==1.6.0",
+  "matplotlib==3.11.2",
+  "openpyxl==3.1.5",
+  "PyYAML==6.0.3",
+  "tabulate==0.10.0",
+]
+
+[project.optional-dependencies]
+explain = ["shap==0.54.1"]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+ampid-train = "ampid.train:main"
+ampid-predict = "ampid.predict:main"
+ampid-audit = "ampid.audit:main"
+
+[tool.setuptools.packages.find]
+include = ["ampid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  # the "message" field is colon-delimited, so the regex must not contain ":"
+  "ignore:Unknown solver options",
+]
